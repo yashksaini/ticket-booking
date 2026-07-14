@@ -11,7 +11,7 @@ export const logger = winston.createLogger({
       return `[${timestamp}] ${level}: ${message}`;
     }),
   ),
-  defaultMeta: { service: "url-shortner" },
+  defaultMeta: { service: "ticket-booking" },
   transports: [
     new winston.transports.File({
       filename: "logs/app.log",

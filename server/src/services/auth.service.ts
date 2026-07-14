@@ -22,6 +22,7 @@ export const registerUser = async (userData: {
       id: user._id,
       name: user.name,
       email: user.email,
+      role: user.role,
     };
   } catch (error: any) {
     if (error.code === 11000) {
@@ -55,5 +56,6 @@ export const loginUser = async ({
     id: user._id,
     name: user.name,
     email: user.email,
+    role: user.role,
   };
 };

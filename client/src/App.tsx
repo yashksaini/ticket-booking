@@ -4,8 +4,9 @@ import LoginPage from "./pages/public/LoginPage";
 import RegisterPage from "./pages/public/RegisterPage";
 import { PrivateLayout } from "./routes/PrivateLayout";
 import Dashboard from "./pages/private/Dashboard";
-import Analytics from "./pages/private/Analytics";
 import { Toaster } from "sonner";
+import { AdminLayout } from "./routes/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function App() {
   return (
@@ -25,7 +26,17 @@ function App() {
         <Route element={<PrivateLayout />}>
           <Route path="app">
             <Route path="dashboard" element={<Dashboard />} />
-            <Route path="analytics" element={<Analytics />} />
+
+            {/* default private route */}
+            <Route index element={<Navigate to="dashboard" replace />} />
+
+            {/* fallback inside /app */}
+            <Route path="*" element={<Navigate to="dashboard" replace />} />
+          </Route>
+        </Route>
+        <Route element={<AdminLayout />}>
+          <Route path="admin">
+            <Route path="dashboard" element={<AdminDashboard />} />
 
             {/* default private route */}
             <Route index element={<Navigate to="dashboard" replace />} />

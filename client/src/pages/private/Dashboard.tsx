@@ -1,5 +1,12 @@
+import { useAppSelector } from "../../hooks/reduxHooks";
+
 const Dashboard = () => {
-  return <div>Dashboard</div>;
+  const { user } = useAppSelector((state) => state.auth);
+  return (
+    <div>
+      {user?.role} {user?.email}
+    </div>
+  );
 };
 
 export default Dashboard;

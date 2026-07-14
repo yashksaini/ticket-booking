@@ -21,7 +21,6 @@ router.post(
   registerController,
 );
 router.post("/login", loginRateLimit, validate(loginSchema), loginController);
-
 router.get("/me", authMiddleware, getUserController);
 
 export default router;

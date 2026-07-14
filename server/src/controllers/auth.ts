@@ -11,7 +11,7 @@ export const registerController = catchAsync(
     const { name, email, password } = req.body;
 
     const user = await registerUser({ name, email, password });
-    const token = generateToken(user.id.toString());
+    const token = generateToken(user.id.toString(), user.role);
 
     logger.info(`User registered: ${user.email}`);
 
@@ -31,7 +31,7 @@ export const loginController = catchAsync(
     const { email, password } = req.body;
 
     const user = await loginUser({ email, password });
-    const token = generateToken(user.id.toString());
+    const token = generateToken(user.id.toString(), user.role);
 
     logger.info(`User logged in: ${user.email}`);
 
@@ -50,14 +50,14 @@ export const getUserController = catchAsync(
     const { userId } = (req as any).user;
 
     const user = await UserModel.findById(userId)
-      .select("_id name email")
+      .select("_id name email role")
       .lean();
 
     if (!user) {
       throw new AppError("User not found", 404);
     }
 
-    logger.info(`User found: ${user.email}`);
+    logger.info(`User found: ${user.role} | ${user.email} `);
 
     res.status(200).json({
       message: "User found",
@@ -66,6 +66,7 @@ export const getUserController = catchAsync(
           id: user._id,
           name: user.name,
           email: user.email,
+          role: user.role,
         },
       },
     });

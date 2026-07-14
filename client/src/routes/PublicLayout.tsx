@@ -7,8 +7,10 @@ export const PublicLayout = () => {
   useAuth();
   const { user, loading } = useSelector((state: RootState) => state.auth);
   if (loading) return <div>Loading...</div>;
-  if (user) {
+  if (user && user.role === "user") {
     return <Navigate to="/app/dashboard" replace />;
+  } else if (user && user.role === "admin") {
+    return <Navigate to="/admin/dashboard" replace />;
   }
   return (
     <div className="flex w-full min-h-dvh bg-gray-100">

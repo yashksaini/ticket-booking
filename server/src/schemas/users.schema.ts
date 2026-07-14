@@ -11,6 +11,7 @@ const userSchema = new Schema<User>(
       lowercase: true,
       trim: true,
     },
+    role: { type: String, enum: ["user", "admin"], default: "user" },
     password: { type: String, required: true },
   },
   {
