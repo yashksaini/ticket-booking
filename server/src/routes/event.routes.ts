@@ -3,7 +3,9 @@ import { authMiddleware } from "../middlewares/auth.middleware";
 import { authorizeMiddleware } from "../middlewares/authorize.middleware";
 import {
   createEventController,
+  deleteEventController,
   getAllEventsController,
+  getEventDetailsController,
 } from "../controllers/event";
 
 const router = Router();
@@ -15,11 +17,15 @@ router.post(
   createEventController,
 );
 
-router.get(
-  "/",
+router.get("/", getAllEventsController);
+
+router.delete(
+  "/:eventId",
   authMiddleware,
   authorizeMiddleware("admin"),
-  getAllEventsController,
+  deleteEventController,
 );
+
+router.get("/:eventId", getEventDetailsController);
 
 export default router;

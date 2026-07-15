@@ -8,4 +8,10 @@ export const eventApi = {
 
   events: (): Promise<ApiResponse<EventResponse>> =>
     handleApi(axiosClient.get("/events")),
+
+  delete: (eventId: string): Promise<ApiResponse<null>> =>
+    handleApi(axiosClient.delete(`/events/${eventId}`)),
+
+  details: (eventId: string): Promise<ApiResponse<EventResponse>> =>
+    handleApi(axiosClient.get(`/events/${eventId}`)),
 };

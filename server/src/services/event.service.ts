@@ -16,3 +16,9 @@ export const getAllEvents = async () => {
   const events = await EventModel.find();
   return events;
 };
+
+export const getEventWithId = async (id: string) => {
+  const event = await EventModel.find({ _id: id });
+
+  return event;
+};

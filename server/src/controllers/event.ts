@@ -1,4 +1,9 @@
-import { createEventService, getAllEvents } from "../services/event.service";
+import { EventModel } from "../schemas/event.schema";
+import {
+  createEventService,
+  getAllEvents,
+  getEventWithId,
+} from "../services/event.service";
 import { catchAsync } from "../utils/catchAsync";
 import { createEventSchema } from "../validations/event.validation";
 
@@ -23,5 +28,29 @@ export const getAllEventsController = catchAsync(async (req, res) => {
     data: {
       events: events,
     },
+  });
+});
+
+export const getEventDetailsController = catchAsync(async (req, res) => {
+  const { eventId } = req.params;
+  const event = getEventWithId(eventId as string);
+
+  res.status(200).json({
+    success: true,
+    message: "Event fetched successfully",
+    data: {
+      event: event,
+    },
+  });
+});
+
+export const deleteEventController = catchAsync(async (req, res) => {
+  const { eventId } = req.params;
+
+  await EventModel.deleteOne({ _id: eventId });
+
+  res.status(200).json({
+    success: true,
+    message: "Event deleted successfully",
   });
 });

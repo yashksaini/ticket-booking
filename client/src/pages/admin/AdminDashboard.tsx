@@ -61,7 +61,18 @@ const AdminDashboard = () => {
   };
 
   const deleteEvent = async (id: string) => {
-    console.log("DELETE Event", id);
+    try {
+      setShowDeleteModal(false);
+      const res = await eventApi.delete(id);
+      if (res.success) {
+        toast.success("Event deleted successfully");
+        fetchEvents();
+      }
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Something went wrong",
+      );
+    }
   };
 
   const logout = () => {
