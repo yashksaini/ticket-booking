@@ -38,5 +38,5 @@ emailWorker.on("completed", (job) => {
 });
 
 emailWorker.on("failed", (job, err) => {
-  logger.error("Job Failed", job?.id, err);
+  logger.error("Job Failed", { jobId: job?.id, error: err.message });
 });

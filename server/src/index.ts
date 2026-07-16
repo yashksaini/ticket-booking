@@ -11,8 +11,7 @@ import {
   loggerMiddleware,
 } from "./middlewares/logger.middleware";
 import { logger } from "./utils/logger";
-import { redisClient } from "./config/redis";
-import "./workers/email.worker";
+// import { redisClient } from "./config/redis";
 
 // CORS configuration to allow requests from the frontend
 app.use(
@@ -42,7 +41,7 @@ const PORT = process.env.PORT || 8000;
 
 const startServer = async () => {
   await connectDB();
-  await redisClient.connect();
+  // await redisClient.connect();
 
   app.listen(PORT, () => {
     logger.info(`✅ Server running on port ${PORT}`);
