@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import {
   TbCalendar,
   TbLocation,
+  TbLogout2,
   TbMovie,
   TbMovieOff,
   TbTicket,
@@ -15,9 +16,11 @@ import { eventApi } from "../../api/event.api";
 
 import type { Event } from "../../types/event";
 import { bookingApi } from "../../api/booking.api";
+import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
   const { user } = useAppSelector((state) => state.auth);
+  const navigate = useNavigate();
 
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(false);
@@ -25,6 +28,8 @@ const Dashboard = () => {
 
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [bookingModal, setBookingModal] = useState(false);
+
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
   const formatDate = (date: string) =>
     new Intl.DateTimeFormat("en-US", {
@@ -81,6 +86,14 @@ const Dashboard = () => {
     fetchEvents();
   }, []);
 
+  const logout = () => {
+    localStorage.removeItem("token");
+    toast.success("Logged out successfully");
+    setTimeout(() => {
+      navigate("/login");
+    }, 500);
+  };
+
   return (
     <div className="w-full min-h-screen bg-surface-muted/10">
       <div className="max-w-2xl mx-auto min-h-screen bg-white border-l border-r border-surface-muted">
@@ -97,6 +110,17 @@ const Dashboard = () => {
               Welcome {user?.email}
             </p>
           </div>
+        </div>
+        <div className="px-4 md:px-6 py-4 border-b border-surface-muted flex items-center justify-between gap-3">
+          <div className="text-foreground-muted text-sm">Events</div>
+          <Button
+            variant="secondary"
+            onClick={() => setLogoutModalOpen(true)}
+            className="flex items-center gap-2"
+          >
+            <TbLogout2 size={18} />
+            Logout
+          </Button>
         </div>
 
         {/* Event List */}
@@ -187,6 +211,30 @@ const Dashboard = () => {
 
               <Button onClick={bookEvent} disabled={booking}>
                 {booking ? "Booking..." : "Confirm Booking"}
+              </Button>
+            </div>
+          </div>
+        </Modal>
+        {/* Logout Modal */}
+        <Modal
+          isOpen={logoutModalOpen}
+          onClose={() => setLogoutModalOpen(false)}
+          size="sm"
+          title="Logout"
+        >
+          <div className="space-y-5">
+            <p className="text-foreground-muted">
+              Are you sure you want to logout?
+            </p>
+            <div className="flex justify-end gap-3">
+              <Button
+                variant="secondary"
+                onClick={() => setLogoutModalOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button variant="danger" onClick={logout}>
+                Logout
               </Button>
             </div>
           </div>
