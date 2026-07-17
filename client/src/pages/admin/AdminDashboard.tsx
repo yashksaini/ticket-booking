@@ -17,6 +17,7 @@ import { eventApi } from "../../api/event.api";
 import { Textarea } from "../../components/ui/Textarea";
 
 const AdminDashboard = () => {
+  const navigate = useNavigate();
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -37,8 +38,6 @@ const AdminDashboard = () => {
     new Intl.DateTimeFormat("en-US", {
       dateStyle: "medium",
     }).format(new Date(date));
-
-  const navigate = useNavigate();
 
   const fetchEvents = async () => {
     try {
@@ -177,7 +176,7 @@ const AdminDashboard = () => {
                     >
                       {event.title}
                     </p>
-                    <span className="text-xs text-foreground-muted">
+                    <span className="text-xs text-foreground-muted my-3 block">
                       {event.description}
                     </span>
 
@@ -195,6 +194,14 @@ const AdminDashboard = () => {
                       </div>
 
                       <div className="flex items-center gap-1">
+                        <Button
+                          variant="secondary"
+                          onClick={() => {
+                            navigate(`/admin/event/${event._id}`);
+                          }}
+                        >
+                          Details
+                        </Button>
                         <button
                           onClick={() => {
                             setSelectedEvent(event);

@@ -112,7 +112,14 @@ const Dashboard = () => {
           </div>
         </div>
         <div className="px-4 md:px-6 py-4 border-b border-surface-muted flex items-center justify-between gap-3">
-          <div className="text-foreground-muted text-sm">Events</div>
+          <Button
+            onClick={() => {
+              navigate("/app/bookings");
+            }}
+          >
+            <TbTicket size={18} className="inline-flex mr-2" />
+            My Bookings
+          </Button>
           <Button
             variant="secondary"
             onClick={() => setLogoutModalOpen(true)}
@@ -164,7 +171,7 @@ const Dashboard = () => {
                   </div>
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-4 flex justify-end  items-center">
                   <Button
                     onClick={() => {
                       setSelectedEvent(event);

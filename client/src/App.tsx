@@ -7,6 +7,8 @@ import Dashboard from "./pages/private/Dashboard";
 import { Toaster } from "sonner";
 import { AdminLayout } from "./routes/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import EventDetails from "./pages/admin/EventDetails";
+import Bookings from "./pages/private/Bookings";
 
 function App() {
   return (
@@ -26,6 +28,7 @@ function App() {
         <Route element={<PrivateLayout />}>
           <Route path="app">
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="bookings" element={<Bookings />} />
 
             {/* default private route */}
             <Route index element={<Navigate to="dashboard" replace />} />
@@ -34,9 +37,11 @@ function App() {
             <Route path="*" element={<Navigate to="dashboard" replace />} />
           </Route>
         </Route>
+        {/* Admin routes */}
         <Route element={<AdminLayout />}>
           <Route path="admin">
             <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="event/:eventId" element={<EventDetails />} />
 
             {/* default private route */}
             <Route index element={<Navigate to="dashboard" replace />} />
