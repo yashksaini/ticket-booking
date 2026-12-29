@@ -15,3 +15,89 @@
   /* Accent — fresh mint, reserved for success/copied/positive states */
   --color-accent: oklch(76% 0.16 165);
 }
+
+@layer components {
+  .ticket-page {
+    @apply mx-auto min-h-dvh max-w-2xl px-3 pb-10 text-slate-900 sm:px-3 md:px-0;
+  }
+
+  .ticket-page nav {
+    @apply flex min-h-16 items-center justify-between gap-3 py-3 sm:gap-4;
+  }
+
+  .ticket-banner {
+    @apply flex min-h-32 flex-col items-start justify-center gap-3 rounded-2xl px-5 py-5 text-white sm:min-h-36 sm:px-8;
+    background: #4932b8 url("/passes.svg") right center / 33% auto no-repeat;
+  }
+
+  .ticket-banner h1 {
+    @apply max-w-[68%] text-2xl font-bold tracking-tight sm:text-4xl;
+  }
+
+  .ticket-page input[type="search"] {
+    @apply rounded-xl border border-indigo-100 bg-white py-3 pr-3 pl-10 text-sm outline-indigo-600;
+  }
+
+  .ticket {
+    --ink: #5230be;
+    --stub: clamp(4.25rem, 18vw, 6.75rem);
+    display: grid;
+    grid-template-columns: var(--stub) minmax(0, 1fr);
+    background: white;
+    border: 1px solid var(--color-slate-200);
+    overflow: hidden;
+    border-radius: 1rem;
+    mask:
+      radial-gradient(circle at var(--stub) top, transparent 8px, black 9px),
+      radial-gradient(circle at var(--stub) bottom, transparent 8px, black 9px);
+    mask-composite: intersect;
+  }
+
+  .ticket[data-color="ocean"] {
+    --ink: #00647a;
+  }
+  .ticket[data-color="berry"] {
+    --ink: #aa215f;
+  }
+  .ticket[data-color="amber"] {
+    --ink: #a53a13;
+  }
+
+  .ticket-stub {
+    @apply relative flex flex-col items-center justify-between gap-5 overflow-hidden py-6 text-white;
+    background-color: var(--ink);
+  }
+
+  .ticket-stub::after {
+    content: "";
+    @apply absolute inset-y-3 right-0 border-r-2 border-dashed border-white/60;
+  }
+
+  .ticket-bars {
+    width: 62%;
+    height: 24px;
+    background: repeating-linear-gradient(
+      90deg,
+      white 0 2px,
+      transparent 2px 4px,
+      white 4px 5px,
+      transparent 5px 7px,
+      white 7px 11px,
+      transparent 11px 14px,
+      white 14px 15px,
+      transparent 15px 18px
+    );
+  }
+
+  .ticket-icon {
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .ticket-list {
+    @apply space-y-5;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+}

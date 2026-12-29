@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { ChevronDown } from "lucide-react";
+import { FiChevronDown as ChevronDown } from "react-icons/fi";
 
 interface DropdownOption {
   label: string;
@@ -46,7 +46,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between rounded-lg border border-text/20 bg-bg px-4 py-2 text-sm text-text shadow-sm shadow-text/10 focus:border-text/20 focus:outline-none focus:ring-2 focus:ring-light/50 cursor-pointer"
+        className="flex w-full items-center justify-between rounded-lg border border-text/20 bg-bg px-4 py-2 text-sm text-text focus:border-text/20 focus:outline-none focus:ring-2 focus:ring-light/50 cursor-pointer"
       >
         <span className="whitespace-nowrap mr-2">
           {selectedLabel
@@ -64,7 +64,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
 
       {/* Dropdown menu */}
       {open && (
-        <div className="absolute z-50 mt-1 w-full rounded-lg border border-text/20 bg-bg shadow-sm shadow-text/10 ">
+        <div className="absolute z-50 mt-1 w-full rounded-lg border border-text/20 bg-bg ">
           <ul
             className="max-h-50 overflow-auto py-1 text-sm px-1 space-y-1 "
             style={{ scrollbarWidth: "thin" }}

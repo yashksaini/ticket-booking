@@ -13,7 +13,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "font-medium transition-colors hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm shadow-surface-muted hover:opacity-80";
+    "font-medium transition-colors hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80";
 
   const variantStyles = {
     primary: "bg-primary text-white ",

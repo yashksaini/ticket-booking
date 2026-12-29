@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { FiCheck as Check } from "react-icons/fi";
 
 interface CheckboxProps {
   checked: boolean;

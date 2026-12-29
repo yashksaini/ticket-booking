@@ -3,7 +3,7 @@ import type { Event } from "./event";
 export type BookingPayload = { eventId: string };
 
 export type BookedBy = {
-  _id: string;
+  id: string;
   name: string;
   email: string;
 };

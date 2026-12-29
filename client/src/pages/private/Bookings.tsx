@@ -1,172 +1,189 @@
+import { EventTicket } from "../../components/EventTicket";
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
+import { Link } from "react-router-dom";
 import {
   TbArrowLeft,
-  TbCalendar,
   TbCheck,
   TbClock,
-  TbLocation,
-  TbMovie,
-  TbMovieOff,
+  TbSearch,
+  TbTicket,
 } from "react-icons/tb";
-
 import { bookingApi } from "../../api/booking.api";
-import type { Booking } from "../../types/booking";
 import { eventApi } from "../../api/event.api";
+import type { Booking } from "../../types/booking";
 import type { Event } from "../../types/event";
-import { useNavigate } from "react-router-dom";
 
-type BookingWithEvent = Booking & {
-  event?: Event;
-};
+type BookingWithEvent = Booking & { event?: Event };
 
-const Bookings = () => {
-  const navigate = useNavigate();
-  const [bookings, setBookings] = useState<BookingWithEvent[]>([]);
-  const [loading, setLoading] = useState(false);
+const bookingDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
-  const formatDate = (date: string | Date) =>
-    new Intl.DateTimeFormat("en-US", {
-      dateStyle: "medium",
-    }).format(new Date(date));
-
-  useEffect(() => {
-    const fetchBookings = async () => {
-      try {
-        setLoading(true);
-
-        const res = await bookingApi.me();
-
-        if (!res.data) {
-          throw new Error(res.message || "Failed to fetch bookings");
-        }
-
-        const eventsRes = await eventApi.events();
-
-        const eventsMap = new Map(
-          (eventsRes.data?.events || []).map((event) => [event._id, event]),
-        );
-
-        const mappedBookings = res.data.bookings.map((booking) => ({
-          ...booking,
-          event: eventsMap.get(booking.eventId),
-        }));
-
-        setBookings(mappedBookings);
-      } catch (error) {
-        toast.error(
-          error instanceof Error ? error.message : "Something went wrong",
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchBookings();
-  }, []);
+function BookingRow({ booking }: { booking: BookingWithEvent }) {
+  const { event, createdAt, emailSent } = booking;
 
   return (
-    <div className="w-full min-h-screen bg-surface-muted/10">
-      <div className="max-w-2xl mx-auto min-h-screen bg-white border-l border-r border-surface-muted">
-        {/* Header */}
-        <div className="px-4 md:px-6 py-4 border-b border-surface-muted flex items-center gap-4 sticky top-0 bg-white z-10">
-          <div
-            className="flex items-center justify-center md:w-14 w-10 aspect-square rounded-full bg-primary text-white text-2xl cursor-pointer"
-            onClick={() => {
-              navigate("/");
-            }}
-          >
-            <TbArrowLeft />
-          </div>
-
-          <div>
-            <h1 className="md:text-3xl text-xl font-bold">My Bookings</h1>
-
-            <p className="text-foreground-muted text-xs md:text-sm">
-              View all your booked events
-            </p>
-          </div>
+    <li>
+      <EventTicket event={event}>
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="text-zinc-600">
+            Booked on {bookingDate.format(new Date(createdAt))}
+          </span>
+          {emailSent ? (
+            <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-1 font-semibold text-emerald-700">
+              <TbCheck aria-hidden size={16} /> Email sent
+            </span>
+          ) : (
+            <span className="flex items-center gap-1.5 rounded-full bg-amber-50 px-2 py-1 font-semibold text-amber-800">
+              <TbClock aria-hidden size={16} /> Email pending
+            </span>
+          )}
         </div>
+      </EventTicket>
+    </li>
+  );
+}
 
-        {/* Content */}
-        {loading ? (
-          <div className="h-80 flex flex-col items-center justify-center gap-3">
-            <div className="animate-spin rounded-full h-8 w-8 border-b border-primary" />
+export default function Bookings() {
+  const [bookings, setBookings] = useState<BookingWithEvent[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
+  const [query, setQuery] = useState("");
 
-            <p className="text-sm text-foreground-muted">Loading...</p>
+  useEffect(() => {
+    if (status !== "loading") return;
+    let active = true;
+
+    const load = async () => {
+      try {
+        const [history, catalog] = await Promise.all([
+          bookingApi.me(),
+          eventApi.events(),
+        ]);
+        if (!active) return;
+        const events = new Map(
+          catalog.data.events.map((event) => [event._id, event]),
+        );
+        setBookings(
+          history.data.bookings.map((booking) => ({
+            ...booking,
+            event: events.get(booking.eventId),
+          })),
+        );
+        setStatus("ready");
+      } catch {
+        if (active) setStatus("error");
+      }
+    };
+
+    load();
+    return () => {
+      active = false;
+    };
+  }, [status]);
+
+  const search = query.trim().toLowerCase();
+  const results = bookings.filter(
+    ({ event }) =>
+      !search ||
+      [event?.title, event?.location].some((value) =>
+        value?.toLowerCase().includes(search),
+      ),
+  );
+
+  return (
+    <div className="ticket-page">
+      <nav>
+        <Link
+          to="/app/dashboard"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:underline"
+        >
+          <TbArrowLeft aria-hidden size={18} /> Explore events
+        </Link>
+      </nav>
+      <main>
+        <header className="mb-5">
+          <div className="ticket-banner">
+            <h1>My bookings</h1>
           </div>
-        ) : bookings.length === 0 ? (
-          <div className="h-80 flex flex-col items-center justify-center gap-3">
-            <div className="flex items-center justify-center w-12 aspect-square rounded-full bg-surface-muted">
-              <TbMovieOff size={22} />
+          {status === "ready" && bookings.length > 0 && (
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <label className="relative flex min-w-0 flex-1 items-center">
+                <TbSearch
+                  aria-hidden
+                  className="absolute left-3 text-zinc-500"
+                  size={18}
+                />
+                <input
+                  type="search"
+                  aria-label="Search events or locations"
+                  placeholder="Search events or locations"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="w-full"
+                />
+              </label>
+              <span
+                aria-live="polite"
+                className="rounded-full bg-indigo-100 px-3 py-1.5 text-xs font-semibold text-indigo-800 tabular-nums"
+              >
+                {search && `${results.length} of `}
+                {bookings.length}{" "}
+                {bookings.length === 1 ? "booking" : "bookings"}
+              </span>
             </div>
+          )}
+        </header>
 
-            <p className="text-sm text-foreground-muted">No bookings found</p>
+        {status === "loading" ? (
+          <p role="status" className="py-16 text-center text-zinc-500">
+            Loading bookings…
+          </p>
+        ) : status === "error" ? (
+          <div role="alert" className="space-y-3 py-16 text-center text-sm">
+            <p>Couldn’t load your bookings.</p>
+            <button
+              className="cursor-pointer font-medium text-indigo-700 hover:underline"
+              onClick={() => setStatus("loading")}
+            >
+              Try again
+            </button>
+          </div>
+        ) : results.length === 0 ? (
+          <div
+            role="status"
+            className="flex flex-col items-center gap-3 py-16 text-sm text-zinc-600"
+          >
+            <TbTicket aria-hidden size={30} />
+            {search ? (
+              <>
+                <p>No matching bookings</p>
+                <button
+                  className="cursor-pointer text-indigo-700 hover:underline"
+                  onClick={() => setQuery("")}
+                >
+                  Clear search
+                </button>
+              </>
+            ) : (
+              <>
+                <p>No bookings yet</p>
+                <Link
+                  to="/app/dashboard"
+                  className="font-medium text-indigo-700 hover:underline"
+                >
+                  Browse events
+                </Link>
+              </>
+            )}
           </div>
         ) : (
-          <div>
-            {bookings.map((booking) => (
-              <div
-                key={booking._id}
-                className="border-b border-surface-muted px-4 md:px-6 py-4"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <TbMovie size={18} />
-
-                      <h3 className="font-semibold truncate">
-                        {booking.event?.title || "Unknown Event"}
-                      </h3>
-                    </div>
-
-                    {booking.event?.description && (
-                      <p className="text-sm text-foreground-muted mt-1 line-clamp-2">
-                        {booking.event.description}
-                      </p>
-                    )}
-
-                    <div className="flex flex-wrap gap-4 mt-3 text-xs text-foreground-muted">
-                      {booking.event?.date && (
-                        <div className="flex items-center gap-2">
-                          <TbCalendar size={14} />
-                          <span>{formatDate(booking.event.date)}</span>
-                        </div>
-                      )}
-
-                      {booking.event?.location && (
-                        <div className="flex items-center gap-2">
-                          <TbLocation size={14} />
-                          <span>{booking.event.location}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between">
-                      <span className="text-xs text-foreground-muted">
-                        Booked on {formatDate(booking.createdAt)}
-                      </span>
-
-                      {booking.emailSent ? (
-                        <div className="flex items-center gap-2 rounded-full bg-green-100 text-green-700 px-3 py-1 text-xs font-medium">
-                          <TbCheck size={14} />
-                          Email Sent
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-2 rounded-full bg-yellow-100 text-yellow-700 px-3 py-1 text-xs font-medium">
-                          <TbClock size={14} />
-                          Processing Email
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <ul className="ticket-list">
+            {results.map((booking) => (
+              <BookingRow key={booking._id} booking={booking} />
             ))}
-          </div>
+          </ul>
         )}
-      </div>
+      </main>
     </div>
   );
-};
-
-export default Bookings;
+}
