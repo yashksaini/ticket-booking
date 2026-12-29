@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { toast } from "sonner";
 
 import { authApi } from "../../api/auth.api";
-import { setUser } from "../../store/slices/authSlice";
+import { login } from "../../store/slices/authSlice";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
 
@@ -19,7 +19,6 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
 
   const dispatch = useDispatch();
-  const navigate = useNavigate();
 
   const handleFocus = (field: keyof Errors) => {
     setErrors((prev) => {
@@ -49,74 +48,66 @@ const LoginPage = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (loading || !validate()) return;
 
     setLoading(true);
 
     try {
       const { data } = await authApi.login(form);
 
-      localStorage.setItem("token", data.token);
-
-      dispatch(
-        setUser({
-          id: data.user.id,
-          name: data.user.name,
-          email: data.user.email,
-          role: data.user.role,
-        }),
-      );
+      dispatch(login(data));
 
       toast.success("Login successful");
-      navigate("/");
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
-      console.error("Login error:", err);
-
-      const message = err?.message || "Login failed. Please try again.";
-      toast.error(message);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-md space-y-5">
-        <h2 className="text-2xl font-semibold text-center">Sign In</h2>
+    <form noValidate onSubmit={handleSubmit} className="space-y-5">
+      <h1 className="mb-7 text-3xl font-semibold tracking-tight">Sign In</h1>
 
-        <Input
-          label="Email"
-          type="email"
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          onFocus={() => handleFocus("email")}
-          error={errors.email}
-          required
-        />
+      <Input
+        label="Email"
+        type="email"
+        name="email"
+        autoComplete="email"
+        placeholder="you@example.com"
+        className="min-h-12 focus:ring-2 focus:ring-indigo-200"
+        value={form.email}
+        onChange={(e) => setForm({ ...form, email: e.target.value })}
+        onFocus={() => handleFocus("email")}
+        error={errors.email}
+        required
+      />
 
-        <Input
-          label="Password"
-          type="password"
-          value={form.password}
-          onChange={(e) => setForm({ ...form, password: e.target.value })}
-          onFocus={() => handleFocus("password")}
-          error={errors.password}
-          required
-        />
+      <Input
+        label="Password"
+        type="password"
+        name="password"
+        autoComplete="current-password"
+        placeholder="Enter your password"
+        className="min-h-12 focus:ring-2 focus:ring-indigo-200"
+        value={form.password}
+        onChange={(e) => setForm({ ...form, password: e.target.value })}
+        onFocus={() => handleFocus("password")}
+        error={errors.password}
+        required
+      />
 
-        <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? "Signing in..." : "Sign In"}
-        </Button>
+      <Button size="md" type="submit" className="w-full" disabled={loading}>
+        {loading ? "Signing in..." : "Sign In"}
+      </Button>
 
-        <Link
-          to="/register"
-          className="block text-center text-sm text-primary underline"
-        >
-          Don't have an account?
+      <p className="text-center text-sm text-slate-600">
+        New to Ticket Booking?{" "}
+        <Link to="/register" className="font-semibold text-indigo-700 hover:underline">
+          Create Account
         </Link>
-      </form>
-    </div>
+      </p>
+    </form>
   );
 };
 

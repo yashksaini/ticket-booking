@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { ChevronDown } from "lucide-react";
+import { FiChevronDown as ChevronDown } from "react-icons/fi";
 
 interface DropdownOption {
   label: string;

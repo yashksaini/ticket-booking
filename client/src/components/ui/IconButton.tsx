@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "@/components/ui/Button";
+import { Button } from "./Button";
 
 type IconButtonProps = React.ComponentProps<typeof Button> & {
   Icon: React.ElementType;
