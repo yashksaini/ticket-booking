@@ -23,10 +23,15 @@ export const emailWorker = new Worker(
       subject: `You have booked ${eventTitle}`,
       html: bookingHTMLFromTemplate,
     });
-    if (emailSent.success) {
-      await BookingModel.findByIdAndUpdate(bookingId, { emailSent: true });
-      logger.info("Email Sent", bookingId);
+    if (!emailSent.success) {
+      throw new Error(emailSent.error || "Failed to send email");
     }
+
+    await BookingModel.findByIdAndUpdate(bookingId, {
+      emailSent: true,
+    });
+
+    logger.info("Email Sent", bookingId);
   },
   {
     connection: bullRedisConnection,
@@ -38,5 +43,10 @@ emailWorker.on("completed", (job) => {
 });
 
 emailWorker.on("failed", (job, err) => {
-  logger.error("Job Failed", { jobId: job?.id, error: err.message });
+  logger.error("Job Failed", {
+    jobId: job?.id,
+    attempt: job?.attemptsMade,
+    maxAttempts: job?.opts.attempts,
+    error: err.message,
+  });
 });
