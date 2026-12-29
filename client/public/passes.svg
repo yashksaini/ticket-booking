@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 144" fill="none">
+  <defs>
+    <path id="pass" d="M-56-34H56Q64-34 64-26V-8A8 8 0 0 0 64 8V26Q64 34 56 34H-56Q-64 34-64 26V8A8 8 0 0 0-64-8V-26Q-64-34-56-34"/>
+    <path id="shine" d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10"/>
+  </defs>
+  <g transform="translate(102 75) rotate(-27)">
+    <use href="#pass" fill="#ff997f"/>
+    <path d="M26-34V34" stroke="#c24770" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
+  <g transform="translate(129 74) rotate(13)">
+    <use href="#pass" fill="#75edda"/>
+    <path d="M26-34V34" stroke="#157e89" stroke-width="2" stroke-dasharray="4 4"/>
+    <path fill="#37218e" d="M-18-23L-11-8 6-6-6 6-3 22-18 14-33 22-30 6-42-6-25-8Z"/>
+    <path stroke="#37218e" stroke-width="16" stroke-dasharray="2 2 4 2 1 3 3 2" d="M44-21V21"/>
+  </g>
+  <g fill="#fff9c9"><use href="#shine" x="28" y="43"/><use href="#shine" x="195" y="26"/><use href="#shine" x="95" y="124"/></g>
+  <path d="M17 92l10-5m32-61-5-9m139 100 7 6" stroke="#ffbf7d" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -24,7 +24,7 @@ export function Switch({
       >
         {/* Knob */}
         <span
-          className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out 
+          className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white ring-0 transition duration-200 ease-in-out
             ${checked ? "translate-x-2" : "translate-x-0"}`}
         />
       </button>

@@ -1,11 +1,8 @@
+import { EventTicket } from "../../components/EventTicket";
 import { EventList } from "../../components/EventList";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  TbCheck,
-  TbLogout2,
-  TbTicket,
-} from "react-icons/tb";
+import { TbCheck, TbLogout2, TbTicket } from "react-icons/tb";
 import { toast } from "sonner";
 import { bookingApi } from "../../api/booking.api";
 import { eventApi } from "../../api/event.api";
@@ -14,8 +11,6 @@ import { Modal } from "../../components/ui/Modal";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { logout } from "../../store/slices/authSlice";
 import type { Event } from "../../types/event";
-
-const fullDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
 
 const Dashboard = () => {
   const user = useAppSelector((state) => state.auth.user);
@@ -79,9 +74,9 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="mx-auto min-h-dvh max-w-2xl border-zinc-200 bg-white text-zinc-900 sm:border-x [&_button]:rounded-sm [&_button]:shadow-none">
-      <header className="border-b border-zinc-200 bg-white">
-        <nav className="flex items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6">
+    <div className="ticket-page">
+      <header>
+        <nav>
           <div className="mr-auto flex items-center gap-2 font-semibold tracking-tight">
             <img src="/ticket.svg" alt="" width="30" height="30" />
             <span className="max-sm:sr-only">Ticket Booking</span>
@@ -94,7 +89,7 @@ const Dashboard = () => {
           </Link>
           <div className="flex items-center gap-2 border-l border-zinc-300 pl-3 sm:pl-4">
             <span
-              className="grid size-8 place-items-center rounded-sm bg-zinc-100 text-sm font-semibold text-zinc-700"
+              className="grid size-8 place-items-center rounded-full bg-indigo-600 text-sm font-semibold text-white"
               title={user?.email}
             >
               {user?.name.charAt(0).toUpperCase()}
@@ -115,7 +110,7 @@ const Dashboard = () => {
       </header>
 
       <main>
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-6 sm:px-6 sm:pt-8">
+        <div className="ticket-banner">
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Explore events
           </h1>
@@ -130,7 +125,7 @@ const Dashboard = () => {
             bookedIds.includes(event._id) ? (
               <Link
                 to="/app/bookings"
-                className="flex items-center gap-2 py-2 text-sm font-medium text-emerald-700 hover:underline"
+                className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700 hover:underline"
               >
                 <TbCheck size={18} /> Booked
               </Link>
@@ -154,11 +149,7 @@ const Dashboard = () => {
       >
         {selectedEvent && (
           <div className="space-y-5">
-            <div className="space-y-1 border border-zinc-200 bg-indigo-50 p-4 text-sm wrap-anywhere">
-              <h3 className="text-lg font-semibold">{selectedEvent.title}</h3>
-              <p>{fullDate.format(new Date(selectedEvent.date))}</p>
-              <p>{selectedEvent.location}</p>
-            </div>
+            <EventTicket event={selectedEvent} heading="h3" compact />
             <div className="flex justify-end gap-3">
               <Button
                 variant="secondary"

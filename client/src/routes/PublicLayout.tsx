@@ -5,7 +5,7 @@ import { useAppSelector } from "../hooks/reduxHooks";
 
 function SampleTicket() {
   return (
-    <figure className="max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-indigo-100/50">
+    <figure className="max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <img src="/sunset.svg" alt="" className="w-full" />
       <figcaption className="flex">
         <div className="flex-1 p-5 lg:p-6">

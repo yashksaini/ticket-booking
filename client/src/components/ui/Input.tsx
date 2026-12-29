@@ -22,7 +22,7 @@ export function Input({
         </label>
       )}
       <input
-        className={`px-3.5 py-2 border shadow-sm shadow-surface-muted ${
+        className={`px-3.5 py-2 border ${
           error ? "border-red-500" : "border-surface-muted"
         } bg-white text-foreground placeholder:text-foreground-muted focus:outline-none focus:border-foreground-muted rounded-md text-sm ${className}`}
         {...props}

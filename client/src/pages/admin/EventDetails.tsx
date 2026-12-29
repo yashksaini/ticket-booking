@@ -1,17 +1,9 @@
+import { EventTicket } from "../../components/EventTicket";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-  TbArrowLeft,
-  TbCalendarEvent,
-  TbMail,
-  TbMapPin,
-  TbSearch,
-  TbUsers,
-} from "react-icons/tb";
+import { TbArrowLeft, TbMail, TbSearch, TbUsers } from "react-icons/tb";
 import { bookingApi } from "../../api/booking.api";
 import type { BookedByResponse } from "../../types/booking";
-
-const dateLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "full" });
 
 function Attendees({ users }: { users: BookedByResponse["bookedBy"] }) {
   const [query, setQuery] = useState("");
@@ -21,25 +13,39 @@ function Attendees({ users }: { users: BookedByResponse["bookedBy"] }) {
   );
 
   return (
-    <section aria-labelledby="attendees">
+    <section
+      aria-labelledby="attendees"
+      className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white"
+    >
       <div className="flex flex-col gap-3 border-b border-zinc-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <h2 id="attendees" className="flex items-center gap-2 text-lg font-semibold">
+        <h2
+          id="attendees"
+          className="flex items-center gap-2 text-lg font-semibold"
+        >
           <TbUsers aria-hidden size={20} className="text-indigo-600" />
           Attendees
-          <span aria-live="polite" className="text-sm font-medium text-zinc-500 tabular-nums">
-            {search && `${results.length} of `}{users.length}
+          <span
+            aria-live="polite"
+            className="rounded-full bg-indigo-100 px-2 py-1 text-xs font-semibold text-indigo-700 tabular-nums"
+          >
+            {search && `${results.length} of `}
+            {users.length}
           </span>
         </h2>
         {users.length > 0 && (
           <label className="relative flex items-center">
-            <TbSearch aria-hidden size={17} className="absolute left-3 text-zinc-500" />
+            <TbSearch
+              aria-hidden
+              size={17}
+              className="absolute left-3 text-zinc-500"
+            />
             <input
               type="search"
               aria-label="Search attendees by name or email"
               placeholder="Search by name or email"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-sm border border-zinc-300 py-2 pr-3 pl-9 text-sm focus:outline-indigo-600 sm:w-64"
+              className="w-full sm:w-64"
             />
           </label>
         )}
@@ -51,8 +57,14 @@ function Attendees({ users }: { users: BookedByResponse["bookedBy"] }) {
       ) : (
         <ul>
           {results.map(({ id, name, email }) => (
-            <li key={id} className="flex items-center gap-3 border-b border-zinc-200 px-4 py-4 sm:px-6">
-              <span aria-hidden className="grid size-10 shrink-0 place-items-center bg-indigo-50 text-sm font-semibold text-indigo-700">
+            <li
+              key={id}
+              className="flex items-center gap-3 border-b border-zinc-200 px-4 py-4 sm:px-6"
+            >
+              <span
+                aria-hidden
+                className="grid size-10 shrink-0 place-items-center rounded-full bg-indigo-50 text-sm font-semibold text-indigo-700"
+              >
                 {name.charAt(0).toUpperCase()}
               </span>
               <div className="min-w-0 wrap-anywhere">
@@ -87,7 +99,9 @@ function EventContent({ eventId }: { eventId: string }) {
         if (active) setData(result.data);
       } catch (err) {
         if (active) {
-          setError(err instanceof Error ? err.message : "Couldn’t load event details");
+          setError(
+            err instanceof Error ? err.message : "Couldn’t load event details",
+          );
         }
       }
     };
@@ -101,7 +115,10 @@ function EventContent({ eventId }: { eventId: string }) {
     return (
       <div role="alert" className="space-y-3 px-4 py-16 text-center text-sm">
         <p>{error}</p>
-        <button className="cursor-pointer font-medium text-indigo-700 hover:underline" onClick={() => setError("")}>
+        <button
+          className="cursor-pointer font-medium text-indigo-700 hover:underline"
+          onClick={() => setError("")}
+        >
           Try again
         </button>
       </div>
@@ -109,30 +126,18 @@ function EventContent({ eventId }: { eventId: string }) {
   }
 
   if (!data) {
-    return <p role="status" className="py-16 text-center text-zinc-500">Loading event details…</p>;
+    return (
+      <p role="status" className="py-16 text-center text-zinc-500">
+        Loading event details…
+      </p>
+    );
   }
 
   const { event, bookedBy } = data;
-  const date = new Date(event.date);
 
   return (
     <>
-      <section className="border-b border-zinc-200 px-4 py-6 wrap-anywhere sm:px-6 sm:py-8">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{event.title}</h1>
-        <div className="mt-4 space-y-2 text-sm font-medium text-zinc-700">
-          <time dateTime={date.toISOString()} className="flex items-start gap-2">
-            <TbCalendarEvent aria-hidden size={18} className="shrink-0 text-indigo-600" />
-            {dateLabel.format(date)}
-          </time>
-          <p className="flex items-start gap-2">
-            <TbMapPin aria-hidden size={18} className="shrink-0 text-indigo-600" />
-            {event.location}
-          </p>
-        </div>
-        <p className="mt-4 text-sm leading-6 whitespace-pre-line text-zinc-600">
-          {event.description}
-        </p>
-      </section>
+      <EventTicket event={event} heading="h1" />
       <Attendees users={bookedBy} />
     </>
   );
@@ -142,18 +147,19 @@ export default function EventDetails() {
   const { eventId } = useParams();
 
   return (
-    <div className="mx-auto min-h-dvh max-w-2xl border-zinc-200 bg-white text-zinc-900 sm:border-x">
-      <nav className="flex items-center justify-between border-b border-zinc-200 px-4 py-4 sm:px-6">
-        <Link to="/admin/dashboard" className="flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:underline">
+    <div className="ticket-page">
+      <nav>
+        <Link
+          to="/admin/dashboard"
+          className="flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:underline"
+        >
           <TbArrowLeft aria-hidden size={18} /> Manage events
         </Link>
-        <span className="rounded-sm border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+        <span className="rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-semibold text-indigo-700">
           Admin
         </span>
       </nav>
-      <main>
-        {eventId && <EventContent key={eventId} eventId={eventId} />}
-      </main>
+      <main>{eventId && <EventContent key={eventId} eventId={eventId} />}</main>
     </div>
   );
 }

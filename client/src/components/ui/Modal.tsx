@@ -39,13 +39,14 @@ export function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm">
       <div className="absolute inset-0 bg-foreground/50" onClick={onClose} />
       <div
-        className={`relative bg-white border border-surface-muted w-full ${sizeMap[size]} mx-4 max-h-[90vh] overflow-y-auto rounded-xl`}
+        className={`relative bg-white border border-surface-muted w-full ${sizeMap[size]} mx-4 max-h-[90vh] overflow-y-auto rounded-2xl`}
       >
-        <div className="sticky top-0 bg-bg border-b border-surface-muted md:px-6 px-4 py-4 flex items-center justify-between z-50 bg-surface">
-          <h2 className="text-sm font-semibold text-foreground truncate">
+        <div className="sticky top-0 border-b border-surface-muted md:px-6 px-4 py-4 flex items-center justify-between z-50 bg-indigo-50">
+          <h2 className="text-lg font-bold text-indigo-950 truncate">
             {title}
           </h2>
           <button
+            aria-label="Close dialog"
             onClick={onClose}
             className="text-foreground-muted hover:text-foreground transition-colors cursor-pointer"
           >

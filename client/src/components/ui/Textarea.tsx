@@ -21,7 +21,7 @@ export function Textarea({
         </label>
       )}
       <textarea
-        className={`px-3.5 py-2 border  shadow-sm shadow-surface-muted resize-none ${
+        className={`px-3.5 py-2 border  resize-none ${
           error ? "border-red-500" : "border-surface-muted"
         } bg-white text-foreground placeholder:text-foreground-muted focus:outline-none focus:border-foreground-muted rounded-md text-sm ${className}`}
         {...props}
