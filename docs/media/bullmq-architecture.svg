@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 790" width="1440" height="790" role="img" aria-labelledby="title desc">
+<title id="title">How a booking becomes an email</title><desc id="desc">Express saves the booking, adds a Redis job and responds. A separate worker sends the email and updates MongoDB.</desc>
+<defs>
+<linearGradient id="panel" x2="1" y2="1"><stop stop-color="#f3f2ff"/><stop offset="1" stop-color="#dedbff"/></linearGradient>
+<marker id="tip" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M4 1L7 4 4 7" fill="none" stroke="#302985" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1440" height="790" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="bold" stroke-linecap="round" stroke-linejoin="round">
+<text x="34" y="46" text-anchor="start" font-size="29" fill="#1742d0">EVENT TICKET BOOKING</text>
+<text x="32" y="116" text-anchor="start" font-size="62" fill="#071433">How a booking becomes an email</text>
+<rect x="34" y="172" width="332" height="540" rx="22" fill="url(#panel)" stroke="#302985" stroke-width="4"/>
+<text x="200" y="230" text-anchor="middle" font-size="41" fill="#071433">Express API</text>
+<rect x="65" y="265" width="270" height="192" rx="22" fill="white" stroke="#302985" stroke-width="4"/>
+<g transform="translate(200 337)" stroke-width="5" stroke="#302985" fill="#e3e3ff">
+<g stroke="#078454" fill="#d7ffeb"><path d="M-55-36V36A55 17 0 0 0 55 36V-36Z"/><ellipse cy="-36" rx="55" ry="17"/><path d="M-55-12a55 17 0 0 0 110 0M-55 12a55 17 0 0 0 110 0" fill="none"/></g>
+</g>
+<text x="200" y="433" text-anchor="middle" font-size="29" fill="#071433">Save booking</text>
+<path d="M200 458V540" stroke="#302985" stroke-width="5" fill="none" marker-end="url(#tip)"/>
+<g transform="translate(200 605)" stroke-width="5" stroke="#302985" fill="#e3e3ff">
+<rect x="-68" y="-50" width="136" height="100" rx="11" fill="white" stroke="#302985" stroke-width="4"/>
+<path d="M-66-24H66"/><path d="M-25 10L-6 29 29-8" stroke="#078454" stroke-width="9" fill="none"/>
+<circle cx="-51" cy="-37" r="5" stroke="none" fill="#ff5860"/>
+<circle cx="-34" cy="-37" r="5" stroke="none" fill="#ffbf23"/>
+<circle cx="-17" cy="-37" r="5" stroke="none" fill="#10c686"/>
+</g>
+<text x="200" y="689" text-anchor="middle" font-size="31" fill="#071433">Return 201</text>
+<path d="M336 354H595" stroke="#302985" stroke-width="5" fill="none" marker-end="url(#tip)"/>
+<circle cx="465" cy="249" r="22" fill="#302985"/>
+<text x="465" y="259" text-anchor="middle" font-size="28" fill="white">1</text>
+<text x="465" y="311" text-anchor="middle" font-size="29" fill="#071433">Add job</text>
+<g transform="translate(720 350)" stroke-width="5" stroke="#302985" fill="#e3e3ff">
+<path transform="translate(0 26)" d="M-65 0L0-25 65 0V10L0 36-65 10Z" fill="#ff5954" stroke="#b92332"/>
+<path transform="translate(0 0)" d="M-65 0L0-25 65 0V10L0 36-65 10Z" fill="#ff5954" stroke="#b92332"/>
+<path transform="translate(0 -26)" d="M-65 0L0-25 65 0V10L0 36-65 10Z" fill="#ff5954" stroke="#b92332"/>
+<path d="M-27-26L0-36 27-26 0-16Z" stroke="white" fill="white"/>
+</g>
+<text x="720" y="461" text-anchor="middle" font-size="38" fill="#071433">Redis</text>
+<text x="720" y="503" text-anchor="middle" font-size="26" fill="#302985">email-queue</text>
+<path d="M606 399H386V500H203" stroke="#302985" stroke-width="5" fill="none" marker-end="url(#tip)"/>
+<circle cx="476" cy="451" r="22" fill="#302985"/>
+<text x="476" y="461" text-anchor="middle" font-size="28" fill="white">2</text>
+<text x="485" y="544" text-anchor="middle" font-size="26" fill="#071433">Job saved</text>
+<path d="M837 354H1062" stroke="#302985" stroke-width="5" fill="none" marker-end="url(#tip)"/>
+<circle cx="946" cy="249" r="22" fill="#302985"/>
+<text x="946" y="259" text-anchor="middle" font-size="28" fill="white">3</text>
+<text x="946" y="311" text-anchor="middle" font-size="29" fill="#071433">Claim job</text>
+<rect x="1074" y="172" width="332" height="540" rx="22" fill="url(#panel)" stroke="#302985" stroke-width="4"/>
+<text x="1240" y="230" text-anchor="middle" font-size="40" fill="#071433">Email worker</text>
+<rect x="1104" y="265" width="272" height="192" rx="22" fill="white" stroke="#302985" stroke-width="4"/>
+<g transform="translate(1240 338)" stroke-width="5" stroke="#302985" fill="#e3e3ff">
+<rect x="-62" y="-42" width="124" height="84" rx="10" fill="#e1eeff" stroke="#125de1" stroke-width="4"/>
+<path d="M-58-34L0 10 58-34M-56 35L-19-4M56 35L19-4" fill="none" stroke="#125de1"/>
+</g>
+<text x="1240" y="431" text-anchor="middle" font-size="30" fill="#071433">Send email</text>
+<path d="M1240 460V540" stroke="#302985" stroke-width="5" fill="none" marker-end="url(#tip)"/>
+<circle cx="1195" cy="500" r="22" fill="#302985"/>
+<text x="1195" y="510" text-anchor="middle" font-size="28" fill="white">4</text>
+<g transform="translate(1240 607)" stroke-width="5" stroke="#302985" fill="#e3e3ff">
+<g stroke="#078454" fill="#d7ffeb"><path d="M-55-36V36A55 17 0 0 0 55 36V-36Z"/><ellipse cy="-36" rx="55" ry="17"/><path d="M-55-12a55 17 0 0 0 110 0M-55 12a55 17 0 0 0 110 0" fill="none"/></g>
+</g>
+<text x="1240" y="689" text-anchor="middle" font-size="28" fill="#071433">emailSent = true</text>
+<text x="720" y="756" text-anchor="middle" font-size="29" fill="#302985">After Redis accepts the job, the API and worker can proceed independently.</text>
+</g></svg>
