@@ -16,7 +16,7 @@ export function Textarea({
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label className="text-xs font-medium text-text/80">
+        <label htmlFor={props.id} className="text-xs font-bold text-foreground">
           {label} {required && <span>*</span>}
         </label>
       )}
