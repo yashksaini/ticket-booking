@@ -4,6 +4,13 @@ Create an event, book a ticket, and receive a confirmation by email. I built thi
 
 [Run locally](#run-locally) · [Try a booking](#try-a-booking) · [System diagrams](#system-diagrams) · [Architecture decisions](#architecture-decisions) · [What I learned](#what-i-learned)
 
+
+## Demo Video
+
+
+https://github.com/user-attachments/assets/a6cfb663-9d75-4d01-a22f-353d535bd0b2
+
+
 > **Use test accounts and an inbox you control.** The worker sends real email, and any signed-in user can currently request attendee names and email addresses. See [Privacy and limitations](#privacy-and-limitations).
 
 ## What I implemented
