@@ -11,6 +11,12 @@ user;
 admin;
 ```
 
+## Access control flow
+
+![React checks the profile role for page access. Express verifies the JWT for both requests and requires the admin role for event creation.](./media/role-based-control.svg)
+
+The server checks API requests independently of the page layout. Both roles can submit a booking, but only an admin can create an event.
+
 ---
 
 # Backend Implementation
@@ -99,7 +105,7 @@ Response Status:
 
 ```ts
 router.post(
-  "/admin/events",
+  "/create", // POST /api/events/create
   authMiddleware,
   authorizeMiddleware("admin"),
   createEventController,
@@ -110,18 +116,17 @@ Only administrators can access these routes.
 
 ---
 
-### User Routes
+### Booking Routes
 
 ```ts
 router.post(
-  "/bookings",
+  "/create", // POST /api/bookings/create
   authMiddleware,
-  authorizeMiddleware("user"),
   createBookingController,
 );
 ```
 
-Only authenticated users can create bookings.
+The booking route requires a valid token and accepts both `user` and `admin` roles.
 
 ---
 
@@ -232,7 +237,7 @@ authMiddleware;
 authorizeMiddleware;
 ```
 
-Even if a user manually accesses a protected API endpoint, the backend remains secure because authorization is validated server-side.
+A direct API request bypasses the layout checks. Each endpoint that requires a specific role must enforce it with `authorizeMiddleware` after `authMiddleware`.
 
 ---
 
@@ -248,22 +253,4 @@ Authorization determines:
 
 ```text
 What is the user allowed to do?
-```
-
-Implementation Flow:
-
-```text
-Login
-   ↓
-JWT Created
-   ↓
-Role Stored In JWT
-   ↓
-Frontend Route Protection
-   ↓
-Backend Authentication
-   ↓
-Backend Authorization
-   ↓
-Controller Execution
 ```
