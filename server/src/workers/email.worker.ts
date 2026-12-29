@@ -12,6 +12,19 @@ export const emailWorker = new Worker(
     const { bookingId, userEmail, userName, eventTitle } =
       job.data as EmailJobData;
     logger.info("Processing Job", bookingId);
+    const booking = await BookingModel.findById(bookingId)
+      .select({ emailSent: 1, _id: 0 })
+      .lean();
+
+    if (!booking) {
+      throw new Error("Booking not found");
+    }
+
+    if (booking.emailSent) {
+      logger.info("Email already sent", bookingId);
+      return;
+    }
+
     const bookingHTMLFromTemplate = bookingConfirmationTemplate({
       name: userName,
       bookingId: String(bookingId),
